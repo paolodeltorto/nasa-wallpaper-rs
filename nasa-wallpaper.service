@@ -1,0 +1,14 @@
+[Unit]
+Description=NASA APOD Wallpaper Updater
+After=graphical-session-started.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/nasa-wallpaper once
+StandardOutput=journal
+StandardError=journal
+User=%u
+
+[Install]
+WantedBy=default.target

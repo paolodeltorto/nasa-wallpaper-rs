@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "cargo",
+      "args": ["build", "--release"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$rustc"
+    },
+    {
+      "label": "run-once",
+      "command": "cargo",
+      "args": ["run", "--release", "--", "once"],
+      "group": "test",
+      "problemMatcher": "$rustc"
+    },
+    {
+      "label": "check",
+      "command": "cargo",
+      "args": ["check"],
+      "problemMatcher": "$rustc"
+    }
+  ]
+}

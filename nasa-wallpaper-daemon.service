@@ -1,0 +1,16 @@
+[Unit]
+Description=NASA APOD Wallpaper Daemon
+After=graphical-session-started.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/nasa-wallpaper daemon --interval-hours 24
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+User=%u
+
+[Install]
+WantedBy=default.target
